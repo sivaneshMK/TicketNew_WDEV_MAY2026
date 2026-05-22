@@ -23,15 +23,16 @@ def test_user_able_to_select_location():
         #page.locator("//h5[text()='Karuppu']").scroll_into_view_if_needed()
         #page.evaluate("window.scrollBy(0, 1000)")
         page.mouse.wheel(0, 1000)
+
         movie = page.locator("//h5[text()='Karuppu']")
         #page.keyboard.press("Enter")
-        movie.wait_for()
+        movie.wait_for(state="visible")#"attached", "detached", "hidden", "visible"
         movie.click()
 
         with context.expect_page() as new_window:
             page.click("i.playStoreIconV2.TNFooterTopSectionDesktop_playStoreIconV2__I9_qY")
         new_tab = new_window.value
-        new_tab.wait_for_load_state()
+        new_tab.wait_for_load_state("networkidle")
         print(new_tab.url)
         new_tab.click("//span[text()='Share']")
         page.bring_to_front()
